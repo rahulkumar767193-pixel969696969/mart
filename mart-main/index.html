@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Instant-Mart</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#06130c;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --green:#9be22d;
+      --dark:#07140d;
+      --card:#0c1d14;
+      --light:#d8d8d8;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      background:#07140d;
+      padding:18px 0;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar-brand{
+      color:var(--green)!important;
+      font-size:2rem;
+      font-weight:bold;
+    }
+
+    .nav-link{
+      color:white!important;
+      margin-left:15px;
+      font-weight:600;
+    }
+
+    .nav-link:hover{
+      color:var(--green)!important;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      padding:50px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .main-box{
+      width:100%;
+      max-width:1500px;
+      background:#04110b;
+      border:1px solid rgba(155,226,45,0.3);
+      border-radius:30px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1.2fr 0.9fr;
+      box-shadow:0 0 40px rgba(0,0,0,0.6);
+    }
+
+    /* LEFT SIDE */
+
+    .left-side{
+      padding:40px;
+      position:relative;
+      background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)),
+      url('https://images.unsplash.com/photo-1542838132-92c53300491e');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .logo{
+      font-size:3rem;
+      color:var(--green);
+      font-weight:bold;
+      margin-bottom:40px;
+    }
+
+    .hero-title{
+      font-size:4rem;
+      font-weight:800;
+      line-height:1.1;
+    }
+
+    .hero-title span{
+      color:var(--green);
+    }
+
+    .hero-text{
+      color:#d5d5d5;
+      margin-top:20px;
+      font-size:1.2rem;
+      max-width:600px;
+    }
+
+    /* CATEGORY */
+
+    .category-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .category-card{
+      background:rgba(12,29,20,0.9);
+      border:1px solid rgba(155,226,45,0.2);
+      border-radius:18px;
+      padding:20px;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .category-card:hover{
+      transform:translateY(-6px);
+      border-color:var(--green);
+    }
+
+    .category-card h4{
+      margin-top:10px;
+      font-size:1.1rem;
+    }
+
+    .category-card p{
+      color:#bbb;
+      font-size:0.9rem;
+    }
+
+    /* PRODUCTS */
+
+    .products-title{
+      margin-top:40px;
+      font-size:2rem;
+      font-weight:bold;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      margin-top:25px;
+    }
+
+    .product-card{
+      background:rgba(12,29,20,0.95);
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-8px);
+      border-color:var(--green);
+    }
+
+    .product-card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .product-info{
+      padding:15px;
+    }
+
+    .product-info h5{
+      font-size:1rem;
+    }
+
+    .price{
+      color:var(--green);
+      font-size:1.3rem;
+      font-weight:bold;
+      margin:10px 0;
+    }
+
+    .add-btn{
+      width:100%;
+      border:none;
+      background:linear-gradient(90deg,#28a745,#9be22d);
+      color:white;
+      padding:10px;
+      border-radius:10px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .add-btn:hover{
+      transform:scale(1.03);
+    }
+
+    /* OFFER */
+
+    .offer-box{
+      margin-top:40px;
+      background:linear-gradient(90deg,#183d13,#75b829);
+      padding:30px;
+      border-radius:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .offer-box h3{
+      font-size:2rem;
+      color:#ffe66d;
+    }
+
+    .offer-box p{
+      margin-top:10px;
+      font-size:1.1rem;
+    }
+
+    /* RIGHT SIDE */
+
+    .right-side{
+      background:#07140d;
+      padding:50px;
+      border-left:1px solid rgba(255,255,255,0.08);
+    }
+
+    .form-box{
+      max-width:500px;
+      margin:auto;
+    }
+
+    .form-box h1{
+      text-align:center;
+      font-size:3rem;
+      font-weight:bold;
+    }
+
+    .form-box p{
+      text-align:center;
+      color:#bbb;
+      margin-top:10px;
+      margin-bottom:30px;
+    }
+
+    .tabs{
+      display:flex;
+      background:#0d1d14;
+      border-radius:15px;
+      overflow:hidden;
+      margin-bottom:30px;
+    }
+
+    .tabs button{
+      flex:1;
+      border:none;
+      padding:15px;
+      background:none;
+      color:white;
+      font-weight:bold;
+      font-size:1rem;
+    }
+
+    .tabs .active{
+      background:linear-gradient(90deg,#45c132,#b8e63b);
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group input{
+      width:100%;
+      background:#0b1b14;
+      border:1px solid rgba(255,255,255,0.1);
+      padding:15px;
+      border-radius:12px;
+      color:white;
+      font-size:1rem;
+    }
+
+    .password-hint{
+      margin-top:10px;
+      font-size:0.9rem;
+      color:#bbb;
+    }
+
+    .password-hint ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+
+    .password-hint li{
+      margin:4px 0;
+    }
+
+    .input-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .checkbox{
+      margin-top:15px;
+      color:#ccc;
+      font-size:0.95rem;
+    }
+
+    .checkbox input{
+      margin-right:8px;
+    }
+
+    .create-btn{
+      width:100%;
+      border:none;
+      padding:16px;
+      margin-top:25px;
+      border-radius:14px;
+      background:linear-gradient(90deg,#35b92f,#b6e53c);
+      font-size:1.2rem;
+      font-weight:bold;
+      color:white;
+      transition:0.3s;
+    }
+
+    .create-btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .social-login{
+      margin-top:30px;
+      text-align:center;
+    }
+
+    .social-buttons{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .social-buttons button{
+      flex:1;
+      border:none;
+      padding:14px;
+      border-radius:12px;
+      font-weight:bold;
+      color:white;
+    }
+
+    .google{
+      background:#db4437;
+    }
+
+    .facebook{
+      background:#3b5998;
+    }
+
+    .apple{
+      background:black;
+    }
+
+    .signin{
+      margin-top:25px;
+      text-align:center;
+      color:#ccc;
+    }
+
+    .signin a{
+      color:var(--green);
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    /* CART */
+
+    .cart-modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.7);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+    }
+
+    .cart-content{
+      background:#0c1d14;
+      width:90%;
+      max-width:500px;
+      border-radius:20px;
+      padding:30px;
+    }
+
+    .cart-item{
+      display:flex;
+      justify-content:space-between;
+      margin:15px 0;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      padding-bottom:10px;
+    }
+
+    .checkout-btn{
+      width:100%;
+      margin-top:20px;
+      border:none;
+      padding:14px;
+      background:linear-gradient(90deg,#35b92f,#b6e53c);
+      border-radius:12px;
+      color:white;
+      font-weight:bold;
+    }
+
+    .close-cart{
+      float:right;
+      background:none;
+      border:none;
+      color:white;
+      font-size:1.5rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1200px){
+
+      .main-box{
+        grid-template-columns:1fr;
+      }
+
+      .product-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      .hero{
+        padding:15px;
+      }
+
+      .left-side,
+      .right-side{
+        padding:25px;
+      }
+
+      .hero-title{
+        font-size:2.5rem;
+      }
+
+      .category-grid{
+        grid-template-columns:1fr;
+      }
+
+      .product-grid{
+        grid-template-columns:1fr;
+      }
+
+      .input-row{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+      <a class="navbar-brand" href="#">
+        🛒 Instant-Mart
+      </a>
+
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link" href="home.html">Home</a>
+          </li>
+
+
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Products</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#">Offers</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#" id="open-cart">
+              Cart (<span id="cart-count">0</span>)
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero" id="home">
+
+
+    <div class="main-box">
+
+      <!-- LEFT -->
+
+      <div class="left-side">
+
+        <div class="logo">
+          🛒 Instant-Mart
+        </div>
+
+        <h1 class="hero-title">
+          Smart Shopping <br>
+          <span>Delivered Fast</span>
+        </h1>
+
+        <p class="hero-text">
+          Groceries, Fashion, Electronics & more.
+          Everything you need at the best prices.
+        </p>
+
+        <!-- CATEGORY -->
+
+        <div class="category-grid">
+
+          <div class="category-card">
+            <h4>🥦 Groceries</h4>
+            <p>Fresh & Quality</p>
+          </div>
+
+          <div class="category-card">
+            <h4>👕 Fashion</h4>
+            <p>Trendy Styles</p>
+          </div>
+
+          <div class="category-card">
+            <h4>📱 Electronics</h4>
+            <p>Latest Tech</p>
+          </div>
+
+          <div class="category-card">
+            <h4>💄 Beauty</h4>
+            <p>Top Brands</p>
+          </div>
+
+          <div class="category-card">
+            <h4>🛋 Home</h4>
+            <p>Easy Living</p>
+          </div>
+
+          <div class="category-card">
+            <h4>🏷 Deals</h4>
+            <p>Great Offers</p>
+          </div>
+
+        </div>
+
+        <!-- PRODUCTS -->
+
+        <h2 class="products-title">
+          🔥 Top Picks For You
+        </h2>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <!-- OFFER -->
+
+        <div class="offer-box">
+
+          <div>
+            <h3>BIG SAVINGS!</h3>
+            <p>Up to 70% OFF on Everyday Essentials</p>
+          </div>
+
+          <h1>➜</h1>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="right-side">
+
+        <div class="form-box">
+
+          <h1>Create Account</h1>
+
+          <p>
+            Join Instant-Mart and start shopping today!
+          </p>
+
+          <div class="tabs">
+
+            <button type="button" class="active" id="tab-signup">
+              Sign Up
+            </button>
+
+            <button type="button" id="tab-signin">
+              Sign In
+            </button>
+
+          </div>
+
+          <!-- LOGIN/REGISTER FORMS -->
+          <form id="signup-form" novalidate>
+
+            <div class="input-row">
+
+              <div class="input-group" id="signup-firstname-wrap">
+                <input type="text" placeholder="First Name" required>
+              </div>
+
+              <div class="input-group" id="signup-lastname-wrap">
+                <input type="text" placeholder="Last Name" required>
+              </div>
+
+            </div>
+
+            <div class="input-group">
+              <input type="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+              <input type="tel" placeholder="Phone Number" required>
+            </div>
+
+            <div class="input-row">
+
+              <div class="input-group">
+                <input type="password" placeholder="Password" required>
+                <div class="password-hint">
+                  Use a strong password:
+                  <ul>
+                    <li>At least 8 characters</li>
+                    <li>Use alphabets (A–Z and a–z)</li>
+                    <li>Include numbers (0–9)</li>
+                    <li>Include special characters (e.g., !@#$%^&*)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <input type="password" placeholder="Confirm Password" required>
+              </div>
+
+            </div>
+
+            <div class="checkbox">
+              <input type="checkbox" required>
+              I agree to Terms & Conditions
+            </div>
+
+            <div class="checkbox">
+              <input type="checkbox">
+              Subscribe to offers and updates
+            </div>
+
+            <button class="create-btn" type="submit">
+              CREATE ACCOUNT
+            </button>
+
+          </form>
+
+          <form id="signin-form" style="display:none;">
+
+            <div class="input-group">
+              <input type="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+              <input type="password" placeholder="Password" required>
+            </div>
+
+            <div class="checkbox">
+              <input type="checkbox">
+              Remember me
+            </div>
+
+            <button class="create-btn" type="submit">
+              SIGN IN
+            </button>
+
+          </form>
+
+
+
+          <!-- SOCIAL -->
+
+          <div class="social-login">
+
+            <p>Or sign up with</p>
+
+            <div class="social-buttons">
+
+              <button class="google">
+                Google
+              </button>
+
+              <button class="facebook">
+                Facebook
+              </button>
+
+              <button class="apple">
+                Apple
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="signin">
+            Already have an account?
+            <a href="#" onclick="event.preventDefault();">Sign In</a>
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CART MODAL -->
+
+  <div class="cart-modal" id="cart-modal">
+
+    <div class="cart-content">
+
+      <button class="close-cart" id="close-cart">
+        ×
+      </button>
+
+      <h2>Your Cart</h2>
+
+      <div id="cart-items"></div>
+
+      <h4 style="margin-top:20px;">
+        Total: ₹<span id="total">0</span>
+      </h4>
+
+      <button class="checkout-btn">
+        Proceed to Checkout
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+
+  <script>
+
+    const products = [
+
+      {
+        id:1,
+        name:"Fresh Fruits Basket",
+        price:199,
+        image:"https://images.unsplash.com/photo-1610832958506-aa56368176cf"
+      },
+
+      {
+        id:2,
+        name:"Sports Shoes",
+        price:899,
+        image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+      },
+
+      {
+        id:3,
+        name:"Wireless Headphones",
+        price:1499,
+        image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+      },
+
+      {
+        id:4,
+        name:"Daawat Rice 5kg",
+        price:699,
+        image:"https://images.unsplash.com/photo-1586201375761-83865001e31c"
+      }
+
+    ];
+
+    const productGrid = document.getElementById('product-grid');
+    const cartItems = document.getElementById('cart-items');
+    const cartCount = document.getElementById('cart-count');
+    const totalEl = document.getElementById('total');
+
+    let cart = [];
+
+    function displayProducts(){
+
+      productGrid.innerHTML = "";
+
+      products.forEach(product => {
+
+        productGrid.innerHTML += `
+
+          <div class="product-card">
+
+            <img src="${product.image}">
+
+            <div class="product-info">
+
+
+              <h5>${product.name}</h5>
+
+              <div class="price">
+                ₹${product.price}
+              </div>
+
+              <button
+              class="add-btn"
+              onclick="addToCart(${product.id})">
+                Add To Cart
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+        
+
+      });
+
+    }
+
+    function addToCart(id){
+
+      const product = products.find(p => p.id === id);
+
+      cart.push(product);
+
+      updateCart();
+
+      alert(product.name + " added to cart");
+
+    }
+
+    function updateCart(){
+
+      cartItems.innerHTML = "";
+
+      let total = 0;
+
+      cart.forEach((item,index)=>{
+
+        total += item.price;
+
+        cartItems.innerHTML += `
+
+          <div class="cart-item">
+
+            <div>
+              ${item.name} - ₹${item.price}
+            </div>
+
+            <button
+            class="btn btn-danger btn-sm"
+            onclick="removeItem(${index})">
+              Remove
+            </button>
+
+          </div>
+
+        `;
+
+      });
+
+      cartCount.innerText = cart.length;
+
+      totalEl.innerText = total;
+
+    }
+
+    function removeItem(index){
+
+      cart.splice(index,1);
+
+      updateCart();
+
+    }
+
+    document.getElementById('open-cart')
+      .addEventListener('click',()=>{
+
+        document.getElementById('cart-modal').style.display="flex";
+
+      });
+
+    document.getElementById('close-cart')
+      .addEventListener('click',()=>{
+
+        document.getElementById('cart-modal').style.display="none";
+
+      });
+
+    // Tabs: Sign Up / Sign In
+    const tabSignup = document.getElementById('tab-signup');
+    const tabSignin = document.getElementById('tab-signin');
+    const signupForm = document.getElementById('signup-form');
+    const signinForm = document.getElementById('signin-form');
+
+    function showSignup(){
+      if (tabSignup) tabSignup.classList.add('active');
+      if (tabSignin) tabSignin.classList.remove('active');
+      if (signupForm) signupForm.style.display = 'block';
+      if (signinForm) signinForm.style.display = 'none';
+    }
+
+    function showSignin(){
+      if (tabSignin) tabSignin.classList.add('active');
+      if (tabSignup) tabSignup.classList.remove('active');
+      if (signupForm) signupForm.style.display = 'none';
+      if (signinForm) signinForm.style.display = 'block';
+    }
+
+    if (tabSignup) tabSignup.addEventListener('click', showSignup);
+    if (tabSignin) tabSignin.addEventListener('click', showSignin);
+
+    // default
+    showSignup();
+
+    // local auth (demo only)
+    const LS_USERS_KEY = 'instantmart_users_v1';
+
+    function getUsers() {
+      try {
+        const raw = localStorage.getItem(LS_USERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(LS_USERS_KEY, JSON.stringify(users));
+    }
+
+    function normalizeEmail(email) {
+      return (email || '').trim().toLowerCase();
+    }
+
+    function validatePassword(password) {
+      const hasMinLen = (password || '').length >= 8;
+      const hasLetter = /[A-Za-z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const hasSpecial = /[^A-Za-z0-9]/.test(password);
+      return hasMinLen && hasLetter && hasNumber && hasSpecial;
+    }
+
+    const LS_SESSION_KEY = 'instantmart_session_v1';
+
+    function setSessionEmail(email) {
+      localStorage.setItem(LS_SESSION_KEY, JSON.stringify({ email }));
+    }
+
+    function getSessionEmail() {
+      try {
+        const raw = localStorage.getItem(LS_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed?.email ? normalizeEmail(parsed.email) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    if (signupForm) {
+      signupForm.addEventListener('submit',(e)=>{
+        e.preventDefault();
+
+        const inputs = signupForm.querySelectorAll('input');
+        const email = normalizeEmail(inputs[2]?.value || '');
+        const password = inputs[4]?.value || '';
+        const confirmPassword = inputs[5]?.value || '';
+
+        if (!email) {
+          alert('Please enter your email address.');
+          return;
+        }
+
+        const users = getUsers();
+        const exists = users.some(u => normalizeEmail(u.email) === email);
+        if (exists) {
+          alert('Account already exists for this email. Please sign in.');
+          return;
+        }
+
+        if (!validatePassword(password)) {
+          alert('Please enter a valid password (min 8 chars, alphabets, numbers, and special characters).');
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          alert('Password and Confirm Password do not match.');
+          return;
+        }
+
+        users.push({ email, password });
+        saveUsers(users);
+
+        setSessionEmail(email);
+        alert('Account Created Successfully!');
+
+        signupForm.reset();
+        window.location.href = 'home.html';
+      });
+    }
+
+    if (signinForm) {
+      signinForm.addEventListener('submit',(e)=>{
+        e.preventDefault();
+
+        const inputs = signinForm.querySelectorAll('input');
+        const email = normalizeEmail(inputs[0]?.value || '');
+        const password = inputs[1]?.value || '';
+
+        if (!email) {
+          alert('Please enter your email address.');
+          return;
+        }
+
+        const users = getUsers();
+        const user = users.find(u => normalizeEmail(u.email) === email);
+
+        if (!user) {
+          alert('No account found for this email. Please sign up first.');
+          return;
+        }
+
+        if (user.password !== password) {
+          alert('Incorrect password.');
+          return;
+        }
+
+        alert('Signed in Successfully!');
+        signinForm.reset();
+      });
+    }
+
+    displayProducts();
+
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
